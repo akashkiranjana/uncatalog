@@ -30,11 +30,27 @@ There is no installer and no background service. The small package requires the 
 
 See [Getting started](GETTING_STARTED.md) for first-run steps and [Privacy](PRIVACY.md) for the local-processing commitment.
 
+## Compatibility and troubleshooting
+
+See the [compatibility guide](COMPATIBILITY.md) for supported archive inputs, Windows and WebView2 requirements, and the current support boundaries. If something does not start or an archive cannot be inspected, begin with [Troubleshooting](TROUBLESHOOTING.md).
+
+## Common questions
+
+[FAQ](FAQ.md) covers local processing, original-archive safety, security-audit scope, large-archive timing, and the kinds of information that are safe to include in a support request.
+
+## Screenshots
+
+Product screenshots will accompany the first public release. They will show the inspection and selection workspace, export-layout preview, and the independent Security audit view using non-sensitive sample data.
+
 ## Support and feedback
 
 Use [GitHub Issues](../../issues) for reproducible bugs and compatibility requests. Please remove archive contents, credentials, user identifiers, and sensitive catalog paths before posting.
 
 For known behavior and release history, see [Releases](../../releases) and [Support](SUPPORT.md).
+
+## Acknowledgements
+
+Uncatalog is built with open-source libraries and platform components. See [Acknowledgements](ACKNOWLEDGEMENTS.md) for third-party notices and release-specific attribution.
 
 ## Project availability
 
