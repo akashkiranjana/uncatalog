@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a reproducible issue without attaching sensitive archive content.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not attach real archives, credentials, SQL, source paths, security exports, or unredacted screenshots."
+  - type: input
+    id: version
+    attributes:
+      label: Uncatalog version
+      placeholder: "For example: v0.1.0 Preview"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "For example: Windows 11 24H2"
+    validations:
+      required: true
+  - type: dropdown
+    id: archive_type
+    attributes:
+      label: Archive type
+      options: [".catalog", ".xdmz", ".xdoz", ".xdrz", ".xssz", ".xsbz", "Other / unknown"]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Sanitized reproduction steps
+      description: Use a minimal synthetic or redacted example.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true

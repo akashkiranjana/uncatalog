@@ -1,0 +1,33 @@
+name: Archive compatibility request
+description: Request support for an archive type or observed safe, sanitized behavior.
+title: "[Compatibility]: "
+labels: [compatibility]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not upload real enterprise archives or unredacted extracted content."
+  - type: input
+    id: version
+    attributes:
+      label: Uncatalog version
+    validations:
+      required: true
+  - type: input
+    id: extension
+    attributes:
+      label: File extension or archive type
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Observed behavior
+      description: Explain what occurred using only non-sensitive details.
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: Desired outcome
+    validations:
+      required: true
