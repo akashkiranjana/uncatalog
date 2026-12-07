@@ -14,11 +14,11 @@ This is a deterministic local tool. It does not need an LLM, an agent, a prompt,
 
 Use Windows 11, 64-bit. Download and extract the whole portable ZIP into a writable folder. Start with the standard ZIP; it uses Microsoft Edge WebView2 already present on most Windows 11 PCs. Use the larger self-contained ZIP if that runtime is unavailable. Both provide the same app features. Follow your organization's approval requirements for running downloaded applications.
 
-Open `uncatalog.exe` from the extracted folder. Choose a writable workspace and retain it when upgrading. This PDF contains the main usage and maintenance instructions; the accompanying documents provide additional download, trust, support, and privacy information.
+Open `uncatalog.exe` from the extracted folder. If the standard edition works, you are ready. There is no need to run commands or find WebView2 in Installed Apps. If Uncatalog specifically reports a missing WebView2 runtime, try the self-contained edition in a separate folder with its `WebView2` folder beside the app. Choose a writable workspace and retain it when upgrading. This PDF contains the main usage and maintenance instructions; the accompanying documents provide additional download, trust, support, and privacy information.
 
 The screenshots in this guide come from the five sanitized product recordings. Counts, catalog names, and access entries are examples from those inspections. Your results depend on what your archives contain.
 
-This guide illustrates V1.0. Newer releases may be available. Get the current release from the [Uncatalog website](https://uncatalog.akashkiranjana.com/) or [official GitHub Releases](https://github.com/akashkiranjana/uncatalog/releases/latest). Use the version and filenames shown there when downloading or checking a hash.
+Screenshots and filenames are examples. Get the current release from the [Uncatalog website](https://uncatalog.akashkiranjana.com/) or [official GitHub Releases](https://github.com/akashkiranjana/uncatalog/releases/latest). Use the version and filenames shown there when downloading or checking a hash. See Revision history for the release covered by this edition of the guide.
 
 ## Find your task
 
@@ -302,6 +302,21 @@ Use **Audit Excel** to save the session-wide audit. The active comparison refere
 The Excel report generated with a component export has a different scope: **Export summary** and **Exported files** describe the selected output. Optional **Selected security context**, **Selected ACLs**, and **Selected ACL comparison** cover those selected objects. Use the session Audit Excel for the wider inspection.
 
 ## Need help or have an idea?
+
+### Where to find additional documents
+
+The portable ZIP includes this PDF and optional companion documents. Open them from the folder where you extracted Uncatalog, or read them in the documentation repository on GitHub once it is public. Markdown (`.md`) is a plain-text document format: GitHub displays it as a readable page, and Notepad can open it locally. You can use this PDF without a Markdown reader.
+
+| Companion document | When to use it |
+|---|---|
+| [INSTALL.md](INSTALL.md) | Choose a portable ZIP, extract it, or optionally verify its checksum. |
+| [UPDATING.md](UPDATING.md) | Move to a newer app while retaining your workspace. |
+| [SUPPORT.md](SUPPORT.md) | Report an issue or request an improvement. |
+| [FAQ.md](FAQ.md) | Read short answers to common questions. |
+| [PRIVACY.md](PRIVACY.md) | Understand local processing and deliberate website actions. |
+| [VERIFY_AND_TRUST.md](VERIFY_AND_TRUST.md) | Help your IT team evaluate the download. |
+
+The PDF includes the main download, update, support, privacy, and verification references at the end. Links to companion documents open their GitHub pages when the distribution repository is public; local copies remain available in your extracted app folder.
 
 Use the Uncatalog GitHub Issues page to report a problem or request an improvement. Include the app version, Windows version, archive type, and the exact message you saw. Before sharing an issue report or screenshot, remove local paths and confidential information. See [SUPPORT.md](SUPPORT.md).
 

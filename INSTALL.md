@@ -17,19 +17,13 @@ Always get the current release from [the Uncatalog website](https://uncatalog.ak
 
 Start with the standard ZIP. If it opens, that is the right package. If it says WebView2 is unavailable, use the self-contained ZIP. It is larger because it carries the extra runtime beside the app. It does not install the runtime system-wide.
 
-### Optional: check for WebView2 first
+### No command or Installed Apps check is needed
 
-If you want to check before downloading, open **PowerShell** and run:
+Extract the standard ZIP and open `uncatalog.exe`. If it opens normally, keep using it. You do not need to search Windows Installed Apps for WebView2, run PowerShell, or install development software. WebView2 may be available even when it is not listed where you expect.
 
-```powershell
-$roots = 'HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients','HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients','HKCU:\SOFTWARE\Microsoft\EdgeUpdate\Clients'
-$roots | ForEach-Object { Get-ChildItem $_ -ErrorAction SilentlyContinue | ForEach-Object {
-  $a = Get-ItemProperty $_.PSPath
-  if ($a.name -eq 'Microsoft Edge WebView2 Runtime') { "$($a.name) $($a.pv)" } } }
-```
+If the app specifically reports a missing WebView2 runtime, close it, extract the self-contained ZIP into a separate folder, and open that copy. Keep its `WebView2` folder beside `uncatalog.exe`. This package includes the runtime locally and does not install it for the whole computer.
 
-- Prints a name and version: choose the standard ZIP.
-- Prints nothing: choose the self-contained ZIP, or ask IT to install Microsoft Edge WebView2 Runtime.
+If either edition is blocked by your organization's application policy, ask IT for approval. A portable package does not bypass that policy. For other errors, use the troubleshooting section instead of assuming the runtime is the cause.
 
 ## 2. Verify the download (optional, recommended)
 

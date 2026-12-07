@@ -8,7 +8,7 @@ Uncatalog is a Windows desktop utility for inspecting local archive files, revie
 
 ## Download
 
-Read the [illustrated user guide (PDF)](USER_GUIDE.pdf) for the complete workflow, screenshots, maintenance instructions, and optional download verification. It is also included in both portable ZIPs. The guide uses V1.0 examples; always use the current version listed on the website or Releases page.
+Read the [illustrated user guide (PDF)](USER_GUIDE.pdf) for the complete workflow, screenshots, maintenance instructions, and optional download verification. It is also included in both portable ZIPs. Its revision history identifies the release covered; always use the current version listed on the website or Releases page.
 
 Download the latest Windows portable ZIP from [Releases](../../releases/latest). Extract the entire ZIP to a writable folder, then open `uncatalog.exe`.
 
