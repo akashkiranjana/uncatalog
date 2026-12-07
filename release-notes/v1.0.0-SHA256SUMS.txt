@@ -1,0 +1,2 @@
+34c528380edb16c6e09d14e2de12084e1bb67a4bc7e90620259abdaad8e3be02  Uncatalog-Windows-x64-v1.0.0.zip
+a02c78aa9261d879feb32d2ffcda5aba029de4959c2293c19ea7e7fb9887cbd3  Uncatalog-Windows-x64-SelfContained-v1.0.0.zip
