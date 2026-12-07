@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810">
+  <rect width="1440" height="810" fill="#101719"/>
+  <rect width="330" height="810" fill="#172027"/>
+  <rect x="330" width="1110" height="64" fill="#202a30"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="34" y="63" fill="#f5f8f4" font-size="35" font-weight="700">uncatalog<tspan fill="#9678ff">.</tspan></text>
+    <text x="34" y="166" fill="#9ce4eb" font-size="15" font-weight="700" letter-spacing="2">RECENT SESSIONS</text>
+    <text x="46" y="210" fill="#f5f8f4" font-size="18">Workforce Q3 2026</text>
+    <text x="46" y="248" fill="#f5f8f4" font-size="18">Workforce Q4 2026</text>
+    <text x="382" y="104" fill="#9ce4eb" font-size="14" font-weight="700" letter-spacing="2">SECURITY AUDIT</text>
+    <text x="382" y="164" fill="#f5f8f4" font-family="Georgia, serif" font-size="45">Review recorded access.</text>
+    <text x="382" y="204" fill="#bac8c0" font-size="19">This is archive evidence, not calculated Oracle access.</text>
+    <rect x="382" y="242" width="987" height="56" rx="8" fill="#1c272c" stroke="#405158"/>
+    <text x="408" y="278" fill="#f5f8f4" font-size="18" font-weight="700">Structure</text>
+    <text x="520" y="278" fill="#91d7df" font-size="18">Security map</text>
+    <text x="1134" y="278" fill="#f5f8f4" font-size="17">Audit Excel</text>
+    <rect x="382" y="322" width="564" height="365" rx="10" fill="#172126" stroke="#405158"/>
+    <text x="408" y="362" fill="#9ce4eb" font-size="14" font-weight="700" letter-spacing="2">INSPECTED CATALOG HIERARCHY</text>
+    <text x="422" y="415" fill="#dfe8e1" font-size="20">⌄  shared</text>
+    <text x="462" y="460" fill="#dfe8e1" font-size="20">⌄  Workforce</text>
+    <text x="502" y="505" fill="#91d7df" font-size="20">▣  Headcount Report.xdo</text>
+    <text x="502" y="550" fill="#dfe8e1" font-size="20">▣  Worker Model.xdm</text>
+    <text x="502" y="595" fill="#dfe8e1" font-size="20">▣  Payroll Summary.xdo</text>
+    <rect x="971" y="322" width="398" height="365" rx="10" fill="#172126" stroke="#405158"/>
+    <text x="997" y="362" fill="#9ce4eb" font-size="14" font-weight="700" letter-spacing="2">OBJECT ACCESS</text>
+    <text x="997" y="411" fill="#f5f8f4" font-size="19" font-weight="700">Headcount Report.xdo</text>
+    <rect x="997" y="433" width="226" height="36" rx="5" fill="#23464f"/>
+    <text x="1012" y="457" fill="#c9f4f1" font-size="16" font-weight="700">Matches baseline</text>
+    <text x="997" y="505" fill="#f5f8f4" font-size="18" font-weight="700">BI Analyst</text>
+    <text x="997" y="533" fill="#b8c8c0" font-size="16">Read, Traverse, Run Report</text>
+    <text x="997" y="580" fill="#f5f8f4" font-size="18" font-weight="700">Payroll Reviewers</text>
+    <text x="997" y="608" fill="#b8c8c0" font-size="16">Read, Traverse</text>
+    <line x1="382" y1="724" x2="1369" y2="724" stroke="#3a4a50"/>
+    <text x="382" y="763" fill="#9baaa1" font-size="16">Compare saved sessions to find new, missing, moved, updated, and recorded access changes.</text>
+  </g>
+</svg>
