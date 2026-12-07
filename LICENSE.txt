@@ -1,0 +1,27 @@
+UNCATALOG END USER LICENSE AGREEMENT (FREEWARE)
+
+Copyright (c) 2026 Akash Kiran Jana. All rights reserved.
+
+1. GRANT. You are granted a free, non-exclusive, non-transferable, revocable licence to download, install/extract, and use Uncatalog (the "Software") for personal and internal business purposes, on any number of computers you own or control.
+
+2. REDISTRIBUTION. You may share the unmodified official release ZIP files, together with this licence, free of charge. You may not sell, rent, sublicense, host as a competing download, or bundle the Software in another product without written permission.
+
+3. RESTRICTIONS. You may not (a) reverse engineer, decompile, disassemble, or attempt to derive the source code, algorithms, file-format handling or data structures of the Software, except to the extent applicable law expressly permits despite this restriction; (b) modify, patch, or create derivative works; (c) remove copyright or licence notices; (d) use the Software to build a competing product or service.
+
+4. YOUR DATA. The Software processes files locally on your computer. You are responsible for having the right to open and export the archives you process, and for protecting the exports and session data it creates. The Software does not modify your original files. Exported content is reference material, not a deployable Oracle package.
+
+5. OWNERSHIP. The Software is licensed, not sold. All rights not expressly granted are reserved. Third-party components remain under their own licences (see THIRD-PARTY-LICENSES.txt).
+
+6. NO AFFILIATION. The Software is independent. It is not affiliated with, sponsored, or endorsed by Oracle Corporation. Oracle, BI Publisher and OTBI are trademarks of their owners.
+
+7. FEEDBACK. If you send suggestions or sample data, you grant the author a free right to use the suggestions. You must not send data you are not authorized to share.
+
+8. NO WARRANTY. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY OF RECOVERED CONTENT, AND NON-INFRINGEMENT. Recovered or interpreted content must be verified before reliance.
+
+9. LIMITATION OF LIABILITY. TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE AUTHOR IS NOT LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES, OR LOSS OF DATA OR PROFITS, ARISING FROM USE OF THE SOFTWARE. TOTAL LIABILITY IS LIMITED TO USD 0 (THE PRICE PAID).
+
+10. TERMINATION. This licence ends automatically if you breach it. On termination, delete all copies.
+
+11. GENERAL. This agreement is governed by the laws of India, subject to mandatory local law. If a provision is unenforceable, the rest remains in effect.
+
+Contact: the project’s GitHub Issues page.

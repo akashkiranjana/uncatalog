@@ -1,25 +1,49 @@
-# Frequently asked questions
+# FAQ and troubleshooting
 
-## Does Uncatalog upload my archive or connect to Oracle?
+## What does “Catalogs need attention” mean?
 
-No. Inspection, preview, security review, and export run locally. Uncatalog does not require Oracle credentials, an Oracle connection, or an AI service.
+Uncatalog could not verify one or more archives safely enough to include their contents. It leaves originals unchanged and continues with archives that were verified successfully.
 
-## Are my original archives changed?
+Use **Export issue report** on the inspection screen to save the archive name, status, and message. Review the CSV before sharing it because it can include local source paths.
 
-No. Uncatalog stages local working data and writes exports to the folder you choose. It does not modify original archives.
+## Why might an archive fail inspection?
 
-## What does Security audit mean?
+An inspection error does not necessarily mean that an archive is damaged. Oracle exports vary across product generations and export paths. A valid archive can use a variation that this release cannot yet recognize safely.
 
-It shows observed ACL and XML policy context stored in the inspected archive. Parent comparison highlights differences from the selected baseline or nearest-parent default. It does not calculate final effective access in Oracle, so use it as audit evidence rather than an authorization decision.
+| Message or situation | What to do |
+| --- | --- |
+| Unsupported catalog version | Use the current Uncatalog release, then report the example if it still fails. |
+| Truncated record or corruption message | Obtain a fresh authorized copy or re-export it. Report the repeatable problem if it continues. |
+| Invalid legacy metadata or no recoverable content | Keep the original file and report a sanitized, shareable example if possible. |
+| Interpretation warning | Check the original definition before relying on the recovered interpretation. |
 
-## Why can inspection or security review take a while?
+Do not rename, edit, decompress, or repair the original archive before reporting it.
 
-Large or densely structured archives require local decompression, interpretation, indexing, and security-context preparation. The app remains responsive where possible and reports progress; avoid repeatedly starting the same action while it is in progress.
+## How do I report an unsupported archive?
 
-## What happens if I stop inspection or export?
+1. Reproduce the issue with the current release.
+2. Export and review the issue report; redact confidential paths.
+3. Open the project’s catalog compatibility issue template. Include the app version (shown at the bottom of the sidebar or in **Workspace settings**), Windows version, archive type, message, and expected result.
+4. Share only a small sanitized sample that you are authorized to provide.
 
-The session is shown as partial. You can resume or re-inspect as appropriate. Original archives stay unchanged. A partial export should be treated as incomplete until you run the export again successfully.
+Catalogs can contain query text, report names, paths, sample data, configuration, and customer information. Never attach a production or customer archive to a public issue.
 
-## What should I include in a support issue?
+## Where can I report a problem or suggest an improvement?
 
-Include the Uncatalog version, Windows version, archive extension, expected result, actual result, and sanitized error text. Do not attach enterprise archives, SQL, names, email addresses, ACL entries, credentials, or unredacted paths.
+Use the Uncatalog GitHub Issues page. Choose the catalog compatibility report for an archive that will not inspect, or request an improvement for an idea. Include your app version, Windows version, archive type, and the exact message you saw. See [SUPPORT.md](SUPPORT.md) for a safe reporting checklist.
+
+## Can I compare older and newer runs?
+
+Yes. **Compare** uses retained local session manifests to identify new, missing, moved, and updated objects, plus separately recorded access changes. Removing temporary files keeps a session available for comparison; removing it from history does not.
+
+## Will updating Uncatalog remove my history?
+
+No. Extract the new ZIP into a new app folder and keep using the same `Uncatalog Data\` workspace. It contains saved sessions and comparison history. If the new version needs a database update, Uncatalog creates a backup in `Uncatalog Data\backups\` first. See [UPDATING.md](UPDATING.md) for the steps.
+
+## Does Uncatalog upload, execute, or modify my files?
+
+No. It processes selected archives locally, does not execute recovered SQL, templates, XML, or configuration files, and does not modify the originals.
+
+## Why is Security Audit or permission comparison empty?
+
+For Security Map, Audit Excel, and permission comparisons to show access entries, the archive must have been exported from Oracle BI with **permissions included**. If permissions were excluded when saving the archive, Uncatalog still recovers and compares catalog objects, but no access entries will be present.

@@ -1,20 +1,29 @@
-# Support
+# Help and suggestions
 
-## Get help
+Uncatalog is maintained by Akash Kiran Jana.
 
-Use GitHub Issues for:
+## Something is not working
 
-- Reproducible application errors
-- Supported archive compatibility requests
-- Installation and WebView2 questions
-- Product feedback and feature ideas
+Use the **Issues** tab on Uncatalog's GitHub release page and choose **Report a problem** or **Catalog compatibility report**. Include:
 
-Before opening an issue, check the current [Releases](../../releases) page and include the Uncatalog version, Windows version, archive extension, and the smallest sanitized reproduction you can provide.
+- Your Uncatalog version (shown at the bottom of the sidebar, or in **Workspace settings** → **Copy version**)
+- Your Windows version
+- The archive type
+- What you expected to happen
+- The exact error or message you saw
 
-## Keep support reports safe
+Use **Export issue report** in the app if an inspection needs attention. Open the CSV first and remove any local paths, report names, usernames, SQL, or customer information before sharing it.
 
-Do not post archive files, credentials, access tokens, employee names, email addresses, source paths, SQL, templates, ACL exports, or screenshots containing sensitive data. Describe the behavior with synthetic or redacted examples instead.
+Do not attach a production or customer archive to a public issue. A small synthetic or sanitized example is useful when you are allowed to share one.
 
-## Scope
+## Have an idea for an improvement?
 
-Uncatalog can inspect and export local supported archives. It does not provide Oracle administration, deployment, SQL validation, report rendering, or effective-access calculation services.
+Use the **Request an improvement** option on the same Issues page. Explain the problem you are trying to solve, how you handle it today, and what a useful result would look like. Screenshots with sensitive information removed are welcome.
+
+## Security issue
+
+Do not open a public issue for a security vulnerability. Use GitHub's **Report a vulnerability** option on the Uncatalog Security tab. See [SECURITY.md](SECURITY.md) for what to include.
+
+## Before you send anything
+
+Archives and issue reports can contain paths, report names, SQL, sample data, and account details. Review every attachment and redact it before sharing.
