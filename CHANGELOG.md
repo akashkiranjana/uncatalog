@@ -2,11 +2,8 @@
 
 ## v1.0.1
 
-- Improved Version 14 legacy `.catalog` compatibility:
-  - Support `[0, 0, 1]` and `[0, 0, 2]` inter-record boundary markers.
-  - Handle `ItemType = 2` link/shortcut records cleanly without blocking adjacent file streams.
-  - Support 5-byte stream headers used by `coibot1` agent records.
-- Clarified workspace folder renaming and cleanup behavior in `UPDATING.md`.
+- Expanded compatibility for older `.catalog` exports, including archives containing linked/shortcut entries and scheduled BI Agents.
+- Clarified safe upgrade steps and workspace folder handling in `UPDATING.md`.
 
 ## v1.0.0
 
