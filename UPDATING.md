@@ -27,6 +27,15 @@ The update is applied as one operation. If it cannot finish, the database remain
 
 Choose a new empty workspace folder in **Workspace settings**. This does not delete the existing workspace. You can return to it later by choosing its folder again.
 
+## Renaming or cleaning the workspace folder
+
+Close Uncatalog before renaming, moving, or deleting anything inside your workspace folder (`Uncatalog Data\`):
+
+- **Renaming the folder:** The app still works with any folder name. Point **Workspace settings** to the renamed folder to see your saved sessions again. If you rename the default folder without updating Workspace settings, Uncatalog creates a new empty `Uncatalog Data\` folder at the default path until you point it to the renamed one.
+- **Removing `staging\` (temporary files):** The app still works. Saved session history, manifests, and **Session comparison** continue to work, though previewing or exporting components from those older sessions requires re-inspecting the source archives.
+- **Removing `backups\`:** The app still works, though automatic pre-upgrade database backups are removed.
+- **Removing `library.sqlite`:** The app still opens and creates a fresh empty database, but all saved session history, comparison manifests, and security review decisions are lost.
+
 ## Updates and privacy
 
 Uncatalog does not download updates by itself and does not send workspace information anywhere. Check the Uncatalog release page when you want to see whether a newer version is available.
