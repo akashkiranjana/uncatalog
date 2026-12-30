@@ -10,6 +10,19 @@ Uncatalog turns the content in your archives into material you can browse, revie
 
 This is a deterministic local tool. It does not need an LLM, an agent, a prompt, or an Oracle connection to process your files. Its purpose is to help developers recover the value in work they have already done and build their own reference libraries and workflows around it. You decide what to keep and how to use it. Recovered content still needs validation before reuse in another environment.
 
+## What Uncatalog helps you achieve
+
+| Task | What Uncatalog helps you do | Result to expect |
+|---|---|---|
+| Recover useful work | Extract dataset SQL, templates, data-model definitions, OTBI content, translations, sample data, and other supplied files from compatible archives. | A local, browseable reference library you can validate and reuse. |
+| Curate an export | Search, preview, select, and export only the components you need. Choose a preserved, merged, or organized-flat layout. | A traceable local output folder with an Excel export report. |
+| Review recorded access | Read catalog ACL evidence, compare it with a parent or saved reference, and record local review decisions. | A Security Audit workbook for offline review. It is evidence, not a calculation of effective Oracle access. |
+| Compare snapshots | Compare two retained inspections to identify new, missing, updated, moved, and recorded access changes. | A comparison view and review workbook that explain what changed between two local snapshots. |
+| Plan a dashboard customization | Map supplied and missing OTBI dependencies, select the objects you intend to own, and keep every other reference pointed to the seeded object. | A custom dashboard catalog and rewrite mapping to test in a non-production Oracle BI environment. |
+| Retain local history safely | Reopen inspections and comparisons, change workspace settings, or remove only temporary files when you no longer need them. | A local history that you control; original catalogs and completed exports are retained. |
+
+Uncatalog is designed to make the review and preparation work faster. It does not replace testing in Oracle BI, source control, approval processes, or environment-specific security review.
+
 ## Start here: no installation
 
 Use Windows 11, 64-bit. Download and extract the whole portable ZIP into a writable folder. Start with the standard ZIP; it uses Microsoft Edge WebView2 already present on most Windows 11 PCs. Use the larger self-contained ZIP if that runtime is unavailable. Both provide the same app features. Follow your organization's approval requirements for running downloaded applications.
@@ -28,6 +41,7 @@ Screenshots and filenames are examples. Get the current release from the [Uncata
 - [Review access](#security-map-and-audit)
 - [Read the audit workbook](#reading-the-security-audit-workbook)
 - [Compare snapshots](#compare-sessions)
+- [Plan a safe OTBI dashboard customization](#customizing-otbi-dashboards-custom-catalog)
 - [Manage storage and history](#sessions-and-cleanup)
 - [Check for updates or send feedback](#updates-and-feedback)
 
@@ -37,8 +51,9 @@ Screenshots and filenames are examples. Get the current release from the [Uncata
 
 ## What it does *not* do
 
-- It doesn't connect to Oracle, run SQL, render reports, or produce Oracle-deployable packages.
-- Exports are **reference material**. Original files are never modified.
+- It doesn't connect to Oracle, run SQL, render reports, or evaluate effective Oracle permissions.
+- Standard component exports are **reference material**. Original files are never modified.
+- The separate **Custom catalog** workflow can create a `.catalog` for Oracle BI. It only rewrites the selected supplied dashboard objects and must be validated in a non-production environment before promotion.
 
 ## Quick start (5 minutes)
 
@@ -174,6 +189,62 @@ Open **Security Map** from a session to explore access context recorded in the a
 ![Security Map with object list and access detail](screenshots/04-security-map.jpg)
 
 It shows what the archive records; it does not simulate Oracle's effective permissions. For Security Map and permission comparisons to show access entries, the archive must have been exported from Oracle BI with **permissions included**; otherwise Uncatalog still recovers objects and folders, but access entries will be empty. See [Reading access information](#reading-access-information) for the filters and comparison labels.
+
+## Customizing OTBI dashboards (Custom catalog)
+
+When you inspect one or more OTBI dashboard catalogs, Uncatalog automatically scans dashboard layouts, pages, prompts, analyses, saved filters, and Action Link (*Navigate to BI Content*) references — recursively and cycle-safely. This section is **optional**: you can always export components as-is without using it.
+
+![Dashboard dependencies banner showing supplied and missing reference counts](screenshots/17-otbi-dashboard-dependencies.jpg)
+
+### Review dependencies with Export CSV
+
+1. Inspect your dashboard `.catalog` file (for example, `Line Manager Dashboard.catalog` or `_portal.catalog`).
+2. Click **Export CSV** on the **Dashboard dependencies** banner to download a reviewable CSV listing:
+   - **Source object type** (`Dashboard layout` or `Dashboard page`)
+   - **Depth** (how many hops away the dependency lives)
+   - **Link type** (`Action link (BI Content)`, `Saved filter`, `Based on analysis`, `Prompt`, or `Direct reference`)
+   - **Parent object** and **Referenced catalog path**
+   - **Status** (`Included in supplied catalogs`, `Multiple matches found`, or `Not supplied`)
+3. If dependent objects are listed as **Not supplied**, add the catalog containing those objects (for example, `Transactional Analysis Samples.catalog`) and re-inspect. Uncatalog will immediately resolve and count the supplied dependencies.
+
+![Dependency CSV highlighting supplied objects and link types](screenshots/18-otbi-dependency-csv.jpg)
+
+### Select objects, set custom folders and names
+
+1. Click **Custom catalog** to open **Create custom dashboard catalog**.
+2. Enter your **existing** target custom catalog folder in Oracle BI (for example, `/shared/Custom/Demo`). Create this folder in Oracle BI before unarchiving so paths match cleanly.
+3. Every dashboard starts **collapsed** with a summary checkbox (you can also hold **Shift** or **Ctrl** to multi-select). Expand a dashboard to pick individual analyses, prompts, or pages.
+4. For any checked object, enter:
+   - An optional **target subfolder** (for example, `analyses`, `prompts`, or `filters`).
+   - An optional **custom name** (Uncatalog clears stale seeded localization caption keys on renamed objects so Oracle BI displays your new name on the catalog icon, not just in the URL).
+5. Use **Selected only** to filter the view and confirm every impacted dashboard and object that was auto-selected.
+
+![Custom catalog modal filtered to Selected only showing auto-selected dependencies](screenshots/19-otbi-custom-dashboard-modal.jpg)
+
+### Keep specific shared links on their seeded path
+
+If a prompt or analysis is shared across multiple dashboard pages, Uncatalog auto-selects it everywhere it appears. To leave a specific page untouched, simply **uncheck** it on that page — the status updates to **Keeps original seeded path**, and that page continues pointing to Oracle's original path after export.
+
+![Unchecked shared prompt on Absence Calendar keeping the original seeded path](screenshots/20-otbi-keep-seeded-link.jpg)
+
+### Export and review `rewrite-mapping.csv`
+
+Click **Export custom catalog** and choose a local output folder. Uncatalog writes:
+- **One rolled-up `.catalog` file** keeping the dashboard folder hierarchy intact alongside your chosen subfolders (`analyses`, `prompts`, etc.).
+- **`rewrite-mapping.csv`**, listing every **Rewritten** link (original → new custom path) and every **Kept original** link so you can audit the exact blast radius before uploading.
+
+![rewrite-mapping.csv filtered to Rewritten rows showing old and new paths](screenshots/21-otbi-rewrite-mapping.jpg)
+
+### Unarchive and verify in Oracle BI
+
+1. In Oracle BI, open your target folder (for example, `/Shared Folders/Custom/Demo`) and **Unarchive** the generated `.catalog` file.
+2. Confirm your custom subfolders (`analyses`, `prompts`, etc.) appear cleanly beside the dashboard, with your **custom names visible on the icons**.
+3. **Verify after unarchiving:**
+   - Edit the custom dashboard and open a tab you **customized** (for example, **Absence**). Click **Edit** on the customized prompt or analysis and confirm the URL points to your new `/shared/Custom/...` path.
+   - Open a tab where you **unchecked** a shared object (for example, **Absence Calendar**). Click **Edit** on that prompt and confirm it still points to the original seeded `/shared/Human Capital Management/...` path.
+   - Cross-check any unexpected links against `rewrite-mapping.csv`.
+
+![Oracle BI target folder showing clean subfolders and custom object names after unarchiving](screenshots/22-otbi-oracle-bi-result.jpg)
 
 ## Compare sessions
 
