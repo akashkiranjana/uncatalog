@@ -1,10 +1,10 @@
 # Uncatalog
 
-Start with the [illustrated user guide (PDF)](USER_GUIDE.pdf). It includes the complete workflow and offline download, update, privacy, and support information. This documentation uses V1.0 examples; get the current release from the Uncatalog website or official GitHub Releases page.
+Start with the [illustrated user guide (PDF)](USER_GUIDE.pdf) or download the latest release from the **[official Uncatalog website](https://uncatalog.akashkiranjana.com/)** or [GitHub Releases](https://github.com/akashkiranjana/uncatalog/releases).
 
-**Recover reusable Oracle BI Publisher and OTBI content from archives locally.**
+**Free, offline Windows utility for Oracle Fusion BI Publisher and OTBI `.catalog` archives.**
 
-Uncatalog is a free Windows utility that opens `.catalog`, `.xdmz`, `.xdoz`, `.xdrz`, `.xssz` and `.xsbz` archives and exports the SQL, report templates, definitions, translations and OTBI content inside, with security context and an Excel report.
+Uncatalog opens `.catalog`, `.xdmz`, `.xdoz`, `.xdrz`, `.xssz`, and `.xsbz` archives locally—recovering SQL queries, XML data models, RTF/XSL/eText templates, subtemplates, stylesheets, translations, and OTBI objects. It also scans recursive OTBI dashboard dependencies, generates selectively rewritten custom dashboard `.catalog` files, exports security audit Excel workbooks, and compares two catalog runs.
 
 ![Uncatalog](screenshots/02-preview.jpg)
 
@@ -14,12 +14,14 @@ Years of reports sit in archives nobody can search. Uncatalog recovers what you 
 
 ## Highlights
 
-- **Recover**: SQL, templates, definitions, sample data and OTBI objects.
-- **Organize**: preserved, merged or organized flat layouts, with no silent overwrites.
-- **Audit**: a Security Map of access context recorded in the archive, plus an audit workbook.
-- **Compare**: see what changed between two inspections.
-- **Local and private**: no uploads, no account, no cloud, no AI. Originals are never modified.
-- **Portable**: download, unzip, and run. No installer or administrator rights.
+- **Recover**: Extract SQL, XML data models, RTF/XSL/eText templates, subtemplates, stylesheets, sample data, translations, and OTBI objects.
+- **Map OTBI dashboard dependencies**: Recursively scan dashboard layouts, pages, analyses, prompts, saved filters, and action links (cycle-safe) and export a dependency CSV highlighting supplied vs. missing references.
+- **Rewrite custom OTBI dashboards**: Select only the objects you want to customize, choose custom subfolders and names, and export a ready-to-upload custom dashboard `.catalog` plus `rewrite-mapping.csv` while keeping unselected links pointed to original seeded paths.
+- **Organize**: Preserved, merged, or organized flat layouts, with no silent overwrites.
+- **Audit**: A Security Map of access context recorded in the archive, plus an Excel security audit workbook.
+- **Compare**: See what changed (new, missing, moved, updated, and permission changes) between two inspections.
+- **Local and private**: No uploads, no account, no cloud, no AI, no telemetry. Originals are never modified.
+- **Portable**: Download, unzip, and run. No installer or administrator rights.
 
 ## Download
 
